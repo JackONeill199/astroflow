@@ -3,6 +3,11 @@
 Neueste zuerst, je Version ein Abschnitt (Regeln: `AGENTS.md` → „Versionierung“). Technische Details
 stehen in `AGENTS.md` und `docs/entwicklung/`, die Bedienung in `README.md`.
 
+## 0.88.4 – 20.12.2026
+
+### Neu
+- **Neues Logo:** eine detaillierte Spiralgalaxie statt der bisherigen Ellipse – in der Oberfläche, im Infobereich, auf Teilen-Karten und als Programmsymbol; für kleine Größen (Favicon, Infobereich) eine vereinfachte, gut erkennbare Fassung.
+
 ## 0.88.3 – 25.11.2026
 
 ### Neu
