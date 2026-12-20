@@ -17,11 +17,13 @@ M45 = {"oid": 675533, "main_id": "Cl Melotte   22", "otype": "OpC", "ra": 56.600
        "plx_bibcode": "2018A&A...616A..10G", "sp_type": None, "rvz_redshift": 0.00002, "rvz_radvel": 5.9, "galdim_majaxis": 76.9,
        "galdim_minaxis": 76.9, "morph_type": None, "nbref": 3737}
 IDS = ["M  45", "NAME Pleiades", "NAME Seven Sisters", "Cl Melotte   22"]
-ATOM = """<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom">
+# Erscheinungsdaten relativ zu heute: Entdeckungen melden beim ersten Lauf nur Arbeiten der letzten 60 Tage (insights.papers)
+_RECENT = [time.strftime("%Y-%m-%dT00:00:00Z", time.gmtime(time.time() - d * 86400)) for d in (10, 9)]
+ATOM = f"""<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom">
 <entry><id>http://arxiv.org/abs/2610.01234v1</id><title>Brown dwarfs in the Pleiades</title><summary>We study the Pleiades cluster.</summary>
-<published>2026-10-20T00:00:00Z</published><author><name>A. Author</name></author></entry>
+<published>{_RECENT[0]}</published><author><name>A. Author</name></author></entry>
 <entry><id>http://arxiv.org/abs/2610.09999v2</id><title>Unrelated quasars</title><summary>Nothing about it.</summary>
-<published>2026-10-21T00:00:00Z</published><author><name>B. Author</name></author></entry></feed>"""
+<published>{_RECENT[1]}</published><author><name>B. Author</name></author></entry></feed>"""
 
 
 def tap(rows, cols=None):
