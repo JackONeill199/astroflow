@@ -193,22 +193,12 @@ def set_autostart(on: bool):
 
 # ---- Symbol ----------------------------------------------------------------------------------------------------------
 def draw_icon(busy: bool = False, size: int = 64):
-    """App-Symbol (wie static/icon.svg) – mit orangem Punkt, solange ein Auftrag läuft."""
-    from PIL import Image, ImageDraw, ImageFilter
+    """App-Symbol (static/icon-small.svg bzw. icon.svg, siehe core/brand.py) – mit orangem Punkt, solange ein Auftrag läuft."""
+    from PIL import Image, ImageDraw
+    from .brand import icon
     n = 256
-    img = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    img = icon(size if size > 48 else 64).resize((n, n), Image.LANCZOS)
     d = ImageDraw.Draw(img)
-    d.rounded_rectangle((0, 0, n - 1, n - 1), radius=56, fill=(10, 13, 22, 255))
-    glow = Image.new("RGBA", (n, n), (0, 0, 0, 0))
-    g = ImageDraw.Draw(glow)
-    for i in range(40, 0, -1):
-        t = i / 40
-        col = (int(199 * (1 - t) + 109 * t), int(214 * (1 - t) + 141 * t), 255, int(255 * (1 - t) ** 0.7))
-        g.ellipse((128 - 100 * t, 128 - 40 * t, 128 + 100 * t, 128 + 40 * t), fill=col)
-    img.alpha_composite(glow.rotate(30, resample=Image.BICUBIC).filter(ImageFilter.GaussianBlur(3)))
-    d = ImageDraw.Draw(img)
-    for cx, cy, r, c in ((128, 128, 18, (255, 255, 255)), (56, 60, 6, (255, 255, 255)), (200, 192, 5, (255, 255, 255)), (196, 56, 7, (255, 217, 168))):
-        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=c + (255,))
     if busy:
         d.ellipse((150, 150, 250, 250), fill=(255, 159, 28, 255), outline=(10, 13, 22, 255), width=14)
     return img.resize((size, size), Image.LANCZOS)

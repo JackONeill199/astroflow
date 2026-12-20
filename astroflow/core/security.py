@@ -35,7 +35,7 @@ MAX_DEVICES = 50
 SAFE_METHODS = ("GET", "HEAD", "OPTIONS")
 LOCAL_NAMES = {"localhost"}
 # Ohne Kopplung erreichbar (Kopplungsseite und das, was sie braucht)
-OPEN_PATHS = ("/api/pair", "/icon.svg", "/manifest.webmanifest")
+OPEN_PATHS = ("/api/pair", "/icon.svg", "/icon-small.svg", "/manifest.webmanifest")
 LOCAL_ONLY_MSG = "Nur am Rechner selbst möglich, auf dem AstroFlow läuft."
 
 

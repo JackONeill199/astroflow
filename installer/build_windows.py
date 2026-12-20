@@ -75,27 +75,16 @@ def fetch(url: str, cache: Path, sha256: str) -> Path:
 
 
 def make_icon(path: Path):
-    """App-Symbol (wie static/icon.svg: dunkles Quadrat, schräge Galaxie, helle Sterne) als .ico zeichnen – ohne SVG-Renderer."""
-    from PIL import Image, ImageDraw, ImageFilter
-    n = 256
-    img = Image.new("RGBA", (n, n), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    d.rounded_rectangle((0, 0, n - 1, n - 1), radius=56, fill=(10, 13, 22, 255))
-    glow = Image.new("RGBA", (n, n), (0, 0, 0, 0))
-    g = ImageDraw.Draw(glow)
-    for i in range(40, 0, -1):               # radialer Verlauf #c7d6ff → #6d8dff → transparent
-        t = i / 40
-        col = (int(199 * (1 - t) + 109 * t), int(214 * (1 - t) + 141 * t), 255, int(255 * (1 - t) ** 0.7))
-        g.ellipse((128 - 100 * t, 128 - 40 * t, 128 + 100 * t, 128 + 40 * t), fill=col)
-    glow = glow.rotate(30, resample=Image.BICUBIC).filter(ImageFilter.GaussianBlur(3))
-    img.alpha_composite(glow)
-    d = ImageDraw.Draw(img)
-    for cx, cy, r, c in ((128, 128, 18, (255, 255, 255)), (56, 60, 6, (255, 255, 255)), (200, 192, 5, (255, 255, 255)), (196, 56, 7, (255, 217, 168))):
-        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=c + (255,))
+    """App-Symbol aus den gerenderten Logo-Dateien (`astroflow/static/icon-512.png`, für ≤ 48 px `icon-64.png`) als .ico bzw. .png."""
+    from PIL import Image
+    big = Image.open(ROOT / "astroflow" / "static" / "icon-512.png").convert("RGBA")
+    small = Image.open(ROOT / "astroflow" / "static" / "icon-64.png").convert("RGBA")
     if path.suffix.lower() == ".png":                    # Linux-Paket: Menüsymbol 256×256
-        img.save(path)
-    else:
-        img.save(path, sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
+        big.resize((256, 256), Image.LANCZOS).save(path)
+        return
+    sizes = (16, 24, 32, 48, 64, 128, 256)
+    imgs = [(small if s <= 48 else big).resize((s, s), Image.LANCZOS) for s in sizes]
+    imgs[-1].save(path, sizes=[(s, s) for s in sizes], append_images=imgs[:-1])
 
 
 def write_sandbox(out: Path, results: Path | None = None) -> Path:

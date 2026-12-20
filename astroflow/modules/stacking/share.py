@@ -468,32 +468,9 @@ def wrap(s: str, f, width: float, max_lines: int = 3) -> list[str]:
 
 
 def logo(px: int) -> Image.Image:
-    """AstroFlow-Zeichen wie `static/icon.svg` (Galaxie auf dunkler Kachel), in 4-facher Größe gerechnet und verkleinert."""
-    n = px * 4
-    k = n / 64
-    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32) / k
-    a = math.radians(30)
-    dx, dy = xx - 32, yy - 32
-    u, v = dx * math.cos(a) - dy * math.sin(a), dx * math.sin(a) + dy * math.cos(a)
-    r = np.sqrt((u / 25) ** 2 + (v / 10) ** 2)
-    stops = [(0, (199, 214, 255, 255)), (0.45, (109, 141, 255, 255)), (1.0, (42, 27, 94, 0))]
-    img = np.zeros((n, n, 4), np.float32)
-    img[...] = (10, 13, 22, 255)
-    col = np.zeros((n, n, 4), np.float32)
-    for (t0, c0), (t1, c1) in zip(stops, stops[1:]):
-        m = (r >= t0) & (r <= t1)
-        f = ((r - t0) / (t1 - t0))[m][:, None]
-        col[m] = np.array(c0) * (1 - f) + np.array(c1) * f
-    al = col[..., 3:4] / 255
-    img[..., :3] = img[..., :3] * (1 - al) + col[..., :3] * al
-    for cx, cy, rr, c in ((32, 32, 4.5, (255, 255, 255)), (14, 15, 1.4, (255, 255, 255)), (50, 48, 1.1, (255, 255, 255)), (49, 14, 1.7, WARM)):
-        m = np.clip(rr - np.hypot(xx - cx, yy - cy), 0, 1)[..., None] * 1.0
-        img[..., :3] = img[..., :3] * (1 - m) + np.array(c) * m
-    out = Image.fromarray(img.clip(0, 255).astype(np.uint8), "RGBA")
-    mask = Image.new("L", (n, n), 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, n - 1, n - 1), radius=14 * k, fill=255)
-    out.putalpha(mask)
-    return out.resize((px, px), Image.LANCZOS)
+    """AstroFlow-Zeichen (Galaxie auf dunkler Kachel, `static/icon.svg`, als Rasterbild aus `core/brand.py`)."""
+    from ...core.brand import icon
+    return icon(px)
 
 
 def skymap(d: int, sky: dict, radius_deg: float = 28.0) -> Image.Image:
